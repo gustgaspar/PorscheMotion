@@ -1,0 +1,58 @@
+{
+  "frame": {
+    "w": 2400,
+    "h": 960,
+    "ground": 0.8,
+    "topCenter": 0.47
+  },
+  "sizes": [
+    2400,
+    1200
+  ],
+  "views": [
+    {
+      "angle": 0,
+      "file": "000",
+      "key": "frente"
+    },
+    {
+      "angle": 45,
+      "file": "045",
+      "key": "dianteira-esquerda"
+    },
+    {
+      "angle": 90,
+      "file": "090",
+      "key": "lateral-esquerda"
+    },
+    {
+      "angle": 135,
+      "file": "135",
+      "key": "traseira-esquerda"
+    },
+    {
+      "angle": 180,
+      "file": "180",
+      "key": "traseira"
+    },
+    {
+      "angle": 225,
+      "file": "225",
+      "key": "traseira-direita"
+    },
+    {
+      "angle": 270,
+      "file": "270",
+      "key": "lateral-direita"
+    },
+    {
+      "angle": 315,
+      "file": "315",
+      "key": "dianteira-direita"
+    }
+  ],
+  "top": {
+    "file": "top",
+    "key": "planta"
+  }
+}

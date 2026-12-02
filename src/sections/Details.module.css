@@ -1,0 +1,104 @@
+.section {
+  position: relative;
+  background: var(--night);
+  color: var(--chalk);
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  padding-top: clamp(88px, 13svh, 128px);
+}
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 var(--gutter);
+}
+.head p {
+  color: var(--steel);
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  font-size: var(--t-title);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 32px);
+  width: max-content;
+  padding: 0 var(--gutter);
+  will-change: transform;
+}
+.card {
+  width: clamp(260px, 30vw, 460px);
+  flex-shrink: 0;
+}
+.plate {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 58svh;
+  width: 100%;
+  background: #fefefe; /* mesmo branco do fundo da foto */
+  border-radius: 4px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.plate img {
+  width: 78%;
+  height: auto;
+  max-height: 78%;
+  object-fit: contain;
+  transition: scale 0.9s var(--ease-out);
+}
+.card:hover .plate img {
+  scale: 1.08;
+}
+.card figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 110;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+}
+.card figcaption .mono {
+  color: var(--steel);
+  font-weight: 400;
+}
+
+@media (max-width: 720px) {
+  .section {
+    min-height: auto;
+    padding-bottom: 72px;
+  }
+  .head {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .track {
+    width: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .card {
+    width: 78vw;
+    scroll-snap-align: center;
+  }
+}

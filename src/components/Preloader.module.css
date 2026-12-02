@@ -1,0 +1,46 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--graphite);
+  color: var(--chalk);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: var(--gutter);
+}
+.countWrap {
+  align-self: end;
+  overflow: hidden;
+}
+.count {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  font-size: clamp(6rem, 22vw, 20rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.meta {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding-top: 20px;
+  color: var(--steel);
+}
+.track {
+  height: 1px;
+  background: rgb(247 247 245 / 0.15);
+  overflow: hidden;
+}
+.bar {
+  display: block;
+  height: 100%;
+  background: var(--ruby);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.value {
+  display: inline-block;
+}

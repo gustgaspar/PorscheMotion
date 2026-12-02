@@ -1,0 +1,218 @@
+.section {
+  position: relative;
+  background: var(--cyclorama);
+  color: var(--graphite);
+  padding: clamp(88px, 13svh, 128px) 0 clamp(56px, 9svh, 110px);
+  overflow: hidden;
+}
+.head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 var(--gutter);
+  color: var(--steel);
+}
+.head h2 {
+  color: var(--graphite);
+  font-weight: 500;
+}
+
+/* palco: número de parede atrás, prato no chão, carro por cima */
+.stage {
+  position: relative;
+  height: clamp(340px, 64svh, 780px);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  outline: none;
+}
+.stage:focus-visible {
+  outline: 2px solid var(--ruby);
+  outline-offset: -6px;
+}
+.grabbing {
+  cursor: grabbing;
+}
+
+.wall {
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  z-index: 0;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  font-size: clamp(6rem, 1rem + 15vw, 18rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.78;
+  letter-spacing: -0.05em;
+  color: var(--wall-type);
+  white-space: nowrap;
+}
+.wallClip {
+  display: inline-block;
+  overflow: hidden;
+  padding-top: 0.04em;
+}
+.wallInner {
+  display: inline-block;
+}
+.wallDeg {
+  display: inline-block;
+  vertical-align: top;
+  margin-left: 0.04em;
+  padding-right: 0.1em;
+  font-size: 0.4em;
+  letter-spacing: 0;
+  color: var(--ruby);
+}
+
+.dial {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ring {
+  fill: none;
+  stroke: var(--steel);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+.major {
+  stroke: var(--graphite);
+  stroke-width: 1.5;
+}
+.minor {
+  stroke: var(--steel);
+  stroke-width: 1;
+}
+.dialLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  fill: var(--graphite);
+  text-anchor: middle;
+  cursor: pointer;
+}
+.pointer {
+  fill: var(--ruby);
+}
+
+.canvas,
+.fallback {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+.canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fallback {
+  object-fit: contain;
+}
+
+/* rodapé: leitura | controles | vista de cima */
+.foot {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: clamp(8px, 2svh, 24px) var(--gutter) 0;
+}
+.readout {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--steel);
+}
+.readDeg {
+  color: var(--ruby);
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.hint {
+  color: var(--steel);
+}
+.round {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--graphite);
+  background: transparent;
+  color: var(--graphite);
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out);
+}
+.round:hover {
+  background: var(--graphite);
+  color: var(--chalk);
+}
+.pill {
+  justify-self: end;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--graphite);
+  background: transparent;
+  color: var(--graphite);
+  cursor: pointer;
+  transition:
+    background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
+}
+.pill:hover {
+  background: var(--graphite);
+  color: var(--chalk);
+}
+.pill[aria-pressed='true'] {
+  background: var(--ruby);
+  border-color: var(--ruby);
+  color: var(--chalk);
+}
+
+@media (max-width: 720px) {
+  .head {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .stage {
+    height: clamp(260px, 44svh, 420px);
+  }
+  .wall {
+    font-size: 26vw;
+  }
+  .foot {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 18px;
+  }
+  .pill {
+    justify-self: center;
+  }
+  .hint {
+    display: none;
+  }
+}
